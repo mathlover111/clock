@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>質感黃色時鐘</title>
+    <style>
+        /* 基礎樣式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 背景：使用鮮活的黃色 */
+        body {
+            background-color: #FFDE59;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 時鐘容器：玻璃擬態風格 */
+        .clock-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 3rem 5rem;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .clock-container:hover {
+            transform: scale(1.02);
+        }
+
+        /* 日期樣式 */
+        #date {
+            font-size: 1.2rem;
+            color: #5A4A00;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* 時間樣式 */
+        #clock {
+            font-size: 6rem;
+            font-weight: 800;
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* 秒數縮小一點比較有設計感 */
+        .seconds {
+            font-size: 2.5rem;
+            margin-left: 10px;
+            color: #666;
+            width: 80px;
+            text-align: left;
+        }
+
+        /* 裝飾性元素 */
+        .dot {
+            width: 15px;
+            height: 15px;
+            background-color: #FF914D;
+            border-radius: 50%;
+            margin: 20px auto 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div id="date">LOADING...</div>
+        <div id="clock">
+            <span id="time-main">00:00</span>
+            <span id="time-seconds" class="seconds">00</span>
+        </div>
+        <div class="dot"></div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            // 格式化日期
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            const dateString = now.toLocaleDateString('zh-Hant', options);
+            
+            // 格式化時間
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            // 補零
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            // 渲染到網頁
+            document.getElementById('date').innerText = dateString;
+            document.getElementById('time-main').innerText = `${hours}:${minutes}`;
+            document.getElementById('time-seconds').innerText = seconds;
+        }
+
+        // 每秒執行一次
+        setInterval(updateClock, 1000);
+
+        // 初始化
+        updateClock();
+    </script>
+</body>
+</html>
